@@ -69,6 +69,36 @@ pythonw brightness.pyw
 
 ---
 
+## 🦀 Rust sürümü ve performans karşılaştırması
+
+Aynı uygulamanın çekirdeği (tepsi simgesi, Güneş/Gece/Gündüz modları, DDC/CI kaydırıcıları, geçiş, kayıtlı ayarlar, gece alt sınırı) **native Win32** ile Rust'ta yeniden yazıldı: [`rust/`](rust/). Gece Işığı katmanı ve güneş eğrisi paneli Rust sürümünde yok.
+
+Ölçüm aynı makinede, 2 monitörle, DDC/CI okuması gerçek, parlaklık yazma kapalı yapıldı:
+
+| Ölçüm | Python (PyQt6) | Rust |
+| :--- | :--- | :--- |
+| Başlangıç → hazır (medyan, 5 koşu) | 564 ms | **153 ms** |
+| Boşta bellek (çalışma kümesi) | 69,6 MB | **11,0 MB** |
+| Boşta bellek (özel çalışma kümesi) | 25,9 MB | **1,2 MB** |
+| Popup açıkken bellek (çalışma kümesi) | 75,5 MB | **24,4 MB** |
+| Boşta CPU (75 sn) | ~99 bin döngü/sn | **~17 bin döngü/sn** |
+| Popup ilk açılış | 19,1 ms | 21,7 ms |
+| Tutamaç sayısı (boşta) | 797 | **139** |
+| Dağıtım boyutu | Python 310 MB + PyQt6 549 MB | **tek exe, 464 KB** |
+
+Hesaplama mikro ölçümleri (ns/işlem):
+
+| İş | Python | Rust |
+| :--- | :--- | :--- |
+| Güneş açısına göre parlaklık | 2.610 | **233** (~11x) |
+| Gün doğumu/batımı (1440 dk tarama) | 4.323.695 | **257.606** (~17x) |
+| Gün eğrisi (145 nokta) | 455.299 | **30.357** (~15x) |
+| Tepsi simgesi çizimi (32x32) | **155.000** | 301.088 |
+
+Notlar: Simge çizimi Rust'ta kendi yazdığım küçük çiziciyle yapılıyor, Qt'nin hazır çizicisi yaklaşık 2 kat hızlı. Popup ilk açılışında Rust'ın çizim nesneleri o anda oluşturulduğu için iki sürüm birbirine yakın. Monitör taraması donanıma bağlı, dile bağlı değil. Yalnızca masaüstü DDC/CI monitörleri denendi. Ayrıntılar ve ölçüm betikleri: [`rust/README.md`](rust/README.md).
+
+---
+
 ## 📄 Lisans
 
 Bu proje **MIT Lisansı** altında serbestçe kullanılabilir ve geliştirilebilir.
