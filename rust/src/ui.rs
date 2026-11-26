@@ -30,7 +30,7 @@ use windows::Win32::Graphics::Gdi::{
     AC_SRC_OVER, BITMAPINFO, BITMAPINFOHEADER, BI_RGB, BLENDFUNCTION, DIB_RGB_COLORS, HBITMAP, HDC, HGDIOBJ,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DestroyWindow, IsWindowVisible, KillTimer, RegisterClassW, SetTimer, SetWindowPos, ShowWindow,
+    CreateWindowExW, DestroyWindow, IsWindowVisible, KillTimer, LoadCursorW, RegisterClassW, IDC_ARROW, SetTimer, SetWindowPos, ShowWindow,
     UpdateLayeredWindow, HWND_TOPMOST, SWP_NOACTIVATE, SWP_SHOWWINDOW, SW_HIDE, ULW_ALPHA, WNDCLASSW,
     WNDPROC, WS_EX_LAYERED, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
 };
@@ -316,6 +316,8 @@ impl Popup {
                 lpfnWndProc: wndproc,
                 hInstance: hinst.into(),
                 lpszClassName: class,
+                // İmleç tanımlı değilse "çalışıyor" (mavi daire) imleci kalır
+                hCursor: LoadCursorW(None, IDC_ARROW).unwrap_or_default(),
                 ..Default::default()
             };
             RegisterClassW(&wc);
