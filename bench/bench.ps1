@@ -1,8 +1,10 @@
-﻿# Python (PyQt6) ve Rust sürümlerini aynı yöntemle ölçer.
-param([ValidateSet('py','rs')][string]$Which, [int]$StartupRuns = 5, [int]$IdleSeconds = 30)
+﻿# Başlangıç süresi, bellek, boşta CPU ve popup açılış süresini ölçer (donanıma yazmaz).
+# Kullanım: .\bench\bench.ps1 [-StartupRuns 5] [-IdleSeconds 30]
+param([int]$StartupRuns = 5, [int]$IdleSeconds = 30)
+$Which = 'rs'
 $ErrorActionPreference = 'Stop'
-$sp = 'C:\Users\ikista\AppData\Local\Temp\claude\d3d878b0cb7d77e1\a7effa06-2ea7-4a9b-afb2-cdfca2d06f3a\scratchpad'
-$rsExe = 'C:\Users\ikista\Desktop\projects\brits\rust\target\release\brits.exe'
+$sp = Join-Path $env:TEMP 'brits_bench'; New-Item -ItemType Directory -Force $sp | Out-Null
+$rsExe = (Join-Path $PSScriptRoot '..\target\release\brits.exe')
 $pyw = 'C:\Program Files\Python314\pythonw.exe'
 $harness = Join-Path $sp 'bench_py.py'
 

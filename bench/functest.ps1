@@ -1,8 +1,8 @@
-# Rust sürümünün etkileşim testi: popup'a sahte fare iletileri gönderir, ayar dosyasını kontrol eder
+﻿# Etkileşim testi: popup'a sahte fare iletileri gönderir, ayar dosyasını kontrol eder
 $ErrorActionPreference = 'Stop'
-$sp = 'C:\Users\ikista\AppData\Local\Temp\claude\d3d878b0cb7d77e1\a7effa06-2ea7-4a9b-afb2-cdfca2d06f3a\scratchpad'
-$exe = 'C:\Users\ikista\Desktop\projects\brits\rust\target\release\brits.exe'
-$cfg = Join-Path $sp 'cfg_func'
+$sp = $env:TEMP
+$exe = (Join-Path $PSScriptRoot '..\target\release\brits.exe')
+$cfg = Join-Path $sp 'brits_cfg_func'
 Remove-Item $cfg -Recurse -Force -ErrorAction SilentlyContinue
 
 Add-Type -TypeDefinition @'
