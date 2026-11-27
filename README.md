@@ -123,7 +123,7 @@ Hesaplama mikro ölçümleri (ns/işlem):
 
 Notlar: Simge çizimi kendi yazılmış küçük bir rasterleştiriciyle yapılıyor; Qt'nin hazır çizicisi yaklaşık 2 kat hızlıydı. Popup ilk açılışta çizim nesneleri o anda oluşturulduğu için iki sürüm birbirine yakın; popup 20 sn kapalı kalınca bu nesneler bırakılır. Monitör taraması donanıma bağlıdır (~100-130 ms). Python sürümündeki Gece Işığı katmanı ve güneş eğrisi paneli Rust sürümünde yok.
 
-Python sürümünün son hali git geçmişinde [`python-son`](https://github.com/HakanYilmazzz/BrighNess/tree/python-son) etiketiyle duruyor.
+Python sürümünün son hali git geçmişinde [`c4c90cd`](https://github.com/HakanYilmazzz/BrighNess/tree/c4c90cd) commit'inde duruyor.
 
 ---
 
